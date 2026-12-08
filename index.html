@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cristiano Ronaldo · CR7 · Análisis interactivo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Barra de progreso de lectura -->
+  <div id="progreso"></div>
+
+  <!-- Navegación -->
+  <nav id="nav">
+    <a href="#inicio" class="logo">CR<span>7</span></a>
+    <button id="menu-btn" aria-label="Abrir menú">☰</button>
+    <ul id="menu">
+      <li><a href="#ficha">Ficha</a></li>
+      <li><a href="#clubes">Clubes</a></li>
+      <li><a href="#balones">Balones de Oro</a></li>
+      <li><a href="#manuscrito">Manuscrito</a></li>
+      <li><a href="#analisis">Análisis</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero">
+    <canvas id="particulas"></canvas>
+    <div class="hero-contenido">
+      <p class="pre">Versión 1 · 30 de abril de 2020 → Versión 2 · interactiva</p>
+      <h1 class="titulo-glitch" data-text="CRISTIANO RONALDO">CRISTIANO RONALDO</h1>
+      <h2 class="subtitulo">dos Santos Aveiro</h2>
+      <p class="maquina"><span id="maquina"></span><span class="cursor">|</span></p>
+      <div class="dorsal" id="dorsal" title="Haz clic">
+        <span>7</span>
+      </div>
+      <a href="#ficha" class="btn">Empezar el recorrido ↓</a>
+    </div>
+  </header>
+
+  <!-- FICHA -->
+  <section id="ficha" class="seccion">
+    <h2 class="titulo-seccion revelar">Ficha del jugador</h2>
+    <p class="nota revelar">Datos de la primera versión de la página (30 de abril de 2020).</p>
+    <div class="grid-ficha">
+      <div class="tarjeta-dato revelar"><span class="icono">🎂</span><h3>Nacimiento</h3><p>5 de febrero de 1985<br>Funchal, Madeira (Portugal)</p></div>
+      <div class="tarjeta-dato revelar"><span class="icono">📏</span><h3>Estatura</h3><p><span class="contador" data-fin="1.87" data-dec="2">0</span> m</p></div>
+      <div class="tarjeta-dato revelar"><span class="icono">🇵🇹</span><h3>Selección (2020)</h3><p><span class="contador" data-fin="164">0</span> partidos · <span class="contador" data-fin="99">0</span> goles</p></div>
+      <div class="tarjeta-dato revelar"><span class="icono">⚽</span><h3>Goles en clubes (2020)</h3><p><span class="contador" data-fin="626">0</span> en <span class="contador" data-fin="836">0</span> partidos</p></div>
+      <div class="tarjeta-dato revelar"><span class="icono">🏆</span><h3>Balones de Oro</h3><p><span class="contador" data-fin="5">0</span> (2008, 2013, 2014, 2016, 2017)</p></div>
+      <div class="tarjeta-dato revelar"><span class="icono">👨‍👧‍👦</span><h3>Hijos (2020)</h3><p>Cristiano Jr., Alana Martina, Eva María y Mateo</p></div>
+    </div>
+  </section>
+
+  <!-- CLUBES -->
+  <section id="clubes" class="seccion oscura">
+    <h2 class="titulo-seccion revelar">Línea de tiempo de clubes</h2>
+    <p class="nota revelar">Pasa el cursor o toca cada tarjeta para girarla.</p>
+    <div class="linea-tiempo">
+      <div class="club revelar" style="--c:#1e8a4c"><div class="cara frente"><span class="anio">2002–2003</span><h3>Sporting de Lisboa</h3><span class="pais">Portugal</span></div><div class="cara dorso"><p>Debuta como profesional y deslumbra en un amistoso ante el Manchester United.</p></div></div>
+      <div class="club revelar" style="--c:#c8102e"><div class="cara frente"><span class="anio">2003–2009</span><h3>Manchester United</h3><span class="pais">Inglaterra</span></div><div class="cara dorso"><p>Con Sir Alex Ferguson gana Premier, Champions y Mundial de Clubes. Primer Balón de Oro en 2008.</p></div></div>
+      <div class="club revelar" style="--c:#c9b037"><div class="cara frente"><span class="anio">2009–2018</span><h3>Real Madrid</h3><span class="pais">España</span></div><div class="cara dorso"><p>Máximo goleador histórico del club y 4 Champions. Balones de Oro 2013, 2014, 2016 y 2017.</p></div></div>
+      <div class="club revelar" style="--c:#555"><div class="cara frente"><span class="anio">2018–2021</span><h3>Juventus</h3><span class="pais">Italia</span></div><div class="cara dorso"><p>Club donde jugaba cuando se hizo la primera versión de esta página (2020).</p></div></div>
+      <div class="club revelar" style="--c:#c8102e"><div class="cara frente"><span class="anio">2021–2022</span><h3>Manchester United</h3><span class="pais">Inglaterra</span></div><div class="cara dorso"><p>Regreso a Old Trafford.</p></div></div>
+      <div class="club revelar" style="--c:#f5c400"><div class="cara frente"><span class="anio">2023–</span><h3>Al-Nassr</h3><span class="pais">Arabia Saudita</span></div><div class="cara dorso"><p>Nueva etapa en la liga saudí.</p></div></div>
+    </div>
+  </section>
+
+  <!-- BALONES DE ORO -->
+  <section id="balones" class="seccion">
+    <h2 class="titulo-seccion revelar">Balones de Oro</h2>
+    <p class="nota revelar">Elige un año: verás la historia y la suma de sus dígitos.</p>
+    <div class="selector-anios revelar" id="selector-anios">
+      <button data-anio="2008" class="activo">2008</button>
+      <button data-anio="2013">2013</button>
+      <button data-anio="2014">2014</button>
+      <button data-anio="2016">2016</button>
+      <button data-anio="2017">2017</button>
+    </div>
+    <div class="panel-balon revelar">
+      <div class="balon-svg">
+        <svg viewBox="0 0 100 100" id="balon"><circle cx="50" cy="50" r="46" fill="url(#oro)" stroke="#8a6d1d" stroke-width="2"/><defs><radialGradient id="oro" cx="35%" cy="35%"><stop offset="0%" stop-color="#fff6c2"/><stop offset="55%" stop-color="#e2b93b"/><stop offset="100%" stop-color="#8a6d1d"/></radialGradient></defs><polygon points="50,30 66,42 60,61 40,61 34,42" fill="#8a6d1d" opacity=".55"/></svg>
+        <div class="anio-grande" id="anio-grande">2008</div>
+        <div class="suma-digitos" id="suma-anio"></div>
+      </div>
+      <div class="texto-balon" id="texto-balon"></div>
+    </div>
+  </section>
+
+  <!-- MANUSCRITO -->
+  <section id="manuscrito" class="seccion oscura">
+    <h2 class="titulo-seccion revelar">El análisis original (manuscrito)</h2>
+    <p class="nota revelar">Fotograma tomado del video. Pasa el cursor para usar la lupa y toca los puntos dorados para saltar a cada análisis.</p>
+    <div class="contenedor-manuscrito revelar">
+      <div class="manuscrito" id="manuscrito-img">
+        <img src="assets/img/analisis-manuscrito.jpg" alt="Hoja con los cálculos escritos a mano">
+        <div class="lupa" id="lupa"></div>
+        <a class="punto" href="#mod-73" style="left:78%;top:58%" data-tip="7 y 3 → 73 → 10"></a>
+        <a class="punto" href="#mod-anios" style="left:42%;top:37%" data-tip="Años 2007–2013"></a>
+        <a class="punto" href="#mod-anios" style="left:55%;top:63%" data-tip="42 → 4+2 = 6"></a>
+        <a class="punto" href="#mod-hexagono" style="left:54%;top:88%" data-tip="El hexágono"></a>
+        <a class="punto" href="#mod-triada" style="left:50%;top:75%" data-tip="3 · 6 · 9"></a>
+        <a class="punto" href="#mod-2008" style="left:18%;top:47%" data-tip="2008 → 10 → 1"></a>
+        <a class="punto" href="#mod-osi" style="left:62%;top:53%" data-tip="Modelo OSI · 777"></a>
+      </div>
+      <div class="controles-manuscrito">
+        <button id="btn-rotar">↻ Girar</button>
+        <button id="btn-zoom">🔍 Lupa: sí</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANÁLISIS MATEMÁTICO -->
+  <section id="analisis" class="seccion">
+    <h2 class="titulo-seccion revelar">Análisis matemático interactivo</h2>
+    <p class="nota revelar">Esta es la interpretación personal del autor, contada en el video. Cada bloque se puede tocar, mover o calcular.</p>
+
+    <!-- 1. 73 -->
+    <article class="modulo revelar" id="mod-73">
+      <h3><span class="num">1</span> El 7 y el 3 → 73 → 10</h3>
+      <p>El <b>7</b> es el número legendario (su dorsal). Juntando 7 y 3 sale <b>73</b>, y sumando sus dígitos da <b>10</b>: un «10 de 10» como jugador.</p>
+      <div class="escena-73">
+        <div class="ficha-num" id="f7">7</div>
+        <div class="ficha-num" id="f3">3</div>
+        <div class="operador" id="op73">=</div>
+        <div class="ficha-num grande" id="f10">?</div>
+      </div>
+      <button class="btn" id="btn-73">▶ Animar</button>
+    </article>
+
+    <!-- 2. Años -->
+    <article class="modulo revelar" id="mod-anios">
+      <h3><span class="num">2</span> Los años 2007 a 2013 → 42 → 6</h3>
+      <p>Los valores del manuscrito son <b>10 + 9 + 9 + 6 + 8 = 42</b>, y <b>4 + 2 = 6</b>. Puedes cambiar cualquier valor y ver cómo cambia todo.</p>
+      <div class="entradas-anios" id="entradas-anios"></div>
+      <div class="barras" id="barras"></div>
+      <div class="resultado" id="res-anios"></div>
+    </article>
+
+    <!-- 3. Hexágono -->
+    <article class="modulo revelar" id="mod-hexagono">
+      <h3><span class="num">3</span> 6: el hexágono, «la forma más perfecta»</h3>
+      <p>Con 6 lados iguales y ángulos de 120°, el hexágono llena un plano sin dejar huecos (como un panal). Arrastra el control para cambiar el número de lados y mueve el ratón sobre el panal.</p>
+      <div class="hex-zona">
+        <div class="hex-poligono">
+          <svg viewBox="-110 -110 220 220" id="poligono"><polygon id="poly" fill="rgba(226,185,59,.18)" stroke="#e2b93b" stroke-width="3"/><g id="poly-diag"></g></svg>
+          <label>Lados: <input type="range" id="lados" min="3" max="12" value="6"> <b id="lados-val">6</b></label>
+          <ul class="datos-poli" id="datos-poli"></ul>
+        </div>
+        <canvas id="panal" width="520" height="340"></canvas>
+      </div>
+    </article>
+
+    <!-- 4. Triada -->
+    <article class="modulo revelar" id="mod-triada">
+      <h3><span class="num">4</span> 3 · 6 · 9: la triada</h3>
+      <p>Elige un grupo de tres y gira el círculo. Toca un número de 1 a 9 para ver su ciclo al duplicarlo (el patrón 1‑2‑4‑8‑7‑5 nunca toca 3, 6 ni 9).</p>
+      <div class="triada-zona">
+        <svg viewBox="-120 -120 240 240" id="triada"></svg>
+        <div class="triada-ctrl">
+          <div class="tabs" id="tabs-triada">
+            <button data-g="0" class="activo">Padre · Hijo · Espíritu Santo</button>
+            <button data-g="1">Sólido · Líquido · Gaseoso</button>
+            <button data-g="2">3 · 6 · 9</button>
+          </div>
+          <div id="triada-info" class="resultado"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. 9 dones -->
+    <article class="modulo revelar" id="mod-dones">
+      <h3><span class="num">5</span> El 9: los dones</h3>
+      <p>Gálatas 5:22‑23 nombra nueve virtudes del Espíritu, y Romanos 12:6‑8 habla de los dones. Toca cada carta para darle la vuelta.</p>
+      <div class="dones" id="dones"></div>
+    </article>
+
+    <!-- 6. 2008 -->
+    <article class="modulo revelar" id="mod-2008">
+      <h3><span class="num">6</span> 2008 → 10 → 1: el universo</h3>
+      <p>2 + 0 + 0 + 8 = <b>10</b>, y 1 + 0 = <b>1</b>. En teoría de conjuntos, el <b>conjunto universal (U)</b> lo contiene todo. Escribe cualquier número o fecha para reducirlo:</p>
+      <div class="reductor">
+        <input type="text" id="entrada-num" value="2008" inputmode="numeric">
+        <div id="pasos" class="pasos"></div>
+      </div>
+      <p>Toca las zonas del diagrama de Venn para seleccionarlas:</p>
+      <div class="venn-zona">
+        <svg viewBox="0 0 400 280" id="venn">
+          <rect x="5" y="5" width="390" height="270" rx="14" class="u" data-z="U"/>
+          <text x="20" y="30" class="etq">U = 1</text>
+          <circle cx="160" cy="120" r="80" class="conj a" data-z="A"/>
+          <circle cx="240" cy="120" r="80" class="conj b" data-z="B"/>
+          <circle cx="200" cy="185" r="80" class="conj c" data-z="C"/>
+          <text x="105" y="100" class="etq">A</text><text x="285" y="100" class="etq">B</text><text x="195" y="255" class="etq">C</text>
+        </svg>
+        <div class="venn-op">
+          <button data-op="A∪B∪C">A ∪ B ∪ C</button>
+          <button data-op="A∩B∩C">A ∩ B ∩ C</button>
+          <button data-op="A∩B">A ∩ B</button>
+          <button data-op="U">U (todo es 1)</button>
+          <button data-op="ninguno">Limpiar</button>
+          <p id="venn-txt" class="resultado"></p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7. OSI + 777 -->
+    <article class="modulo revelar" id="mod-osi">
+      <h3><span class="num">7</span> El modelo OSI y los permisos 777</h3>
+      <p>El modelo OSI tiene <b>7 capas</b>. En Linux, <b>777</b> da todos los permisos (leer, escribir, ejecutar) a todos. 7 + 7 + 7 = 21 → 2 + 1 = <b>3</b>, la triada otra vez.</p>
+      <div class="osi-zona">
+        <div class="osi" id="osi"></div>
+        <div class="chmod">
+          <table>
+            <thead><tr><th></th><th>Leer (4)</th><th>Escribir (2)</th><th>Ejecutar (1)</th><th>=</th></tr></thead>
+            <tbody id="chmod-cuerpo"></tbody>
+          </table>
+          <div class="octal" id="octal">777</div>
+          <div class="cadena" id="cadena">rwxrwxrwx</div>
+          <div class="resultado" id="chmod-suma"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Calculadora libre -->
+    <article class="modulo revelar" id="mod-fecha">
+      <h3><span class="num">✦</span> Calcula tu propia fecha</h3>
+      <p>Por ejemplo, el nacimiento de Cristiano (5/2/1985): 5 + 2 + 1 + 9 + 8 + 5 = 30 → 3.</p>
+      <div class="reductor"><input type="date" id="entrada-fecha" value="1985-02-05"><div id="pasos-fecha" class="pasos"></div></div>
+    </article>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="seccion oscura">
+    <h2 class="titulo-seccion revelar">El video original</h2>
+    <div class="video-zona revelar">
+      <video src="assets/video/video_contexto.mp4" controls playsinline preload="metadata" poster="assets/img/fotograma-inicio.jpg"></video>
+      <div class="guion">
+        <h3>Guion</h3>
+        <ol id="guion"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="seccion">
+    <h2 class="titulo-seccion revelar">Quiz CR7</h2>
+    <div class="quiz revelar" id="quiz-caja"></div>
+  </section>
+
+  <footer>
+    <p>Hecho por Juan Lozano · Versión 1: 30 de abril de 2020 · Versión 2: interactiva.</p>
+    <p class="nota">Los análisis numéricos son una interpretación personal del autor, no afirmaciones científicas.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
